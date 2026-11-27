@@ -364,6 +364,30 @@ a:focus-visible,
     color: var(--muted);
 }
 
+/* Block display lets a wide table scroll within the column. */
+.article table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.8rem 0;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.article th,
+.article td {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.article th {
+    color: var(--accent);
+    background: var(--panel);
+}
+
 .article hr {
     border: none;
     border-top: 1px solid var(--border);

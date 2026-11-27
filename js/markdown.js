@@ -3,12 +3,15 @@
 // Supported: ATX headings (#..######), paragraphs, unordered/ordered lists
 // (with nesting by indentation), fenced code blocks (```), inline code,
 // bold (**), italic (*/_), links, images, blockquotes, horizontal rules,
-// and wiki-style links ([[Page]]) resolved to internal posts.
+// pipe tables (header row, then a |---| row), and wiki-style links ([[Page]])
+// resolved to internal posts.
 //
 // This is intentionally small. It targets the subset of Markdown used by the
 // blog rather than the full CommonMark spec.
 
 const LIST_RE = /^(\s*)([-*+]|\d+\.)\s+(.*)$/;
+const TABLE_ROW_RE = /^\s*\|/;
+const TABLE_DELIMITER_RE = /^\s*\|(\s*:?-+:?\s*\|)+\s*$/;
 
 export function renderMarkdown(src, opts = {}) {
   const resolveWiki = opts.resolveWiki ?? (() => null);
@@ -66,6 +69,19 @@ export function renderMarkdown(src, opts = {}) {
       continue;
     }
 
+    // table
+    if (isTableStart(lines, i)) {
+      const head = lines[i];
+      const rows = [];
+      i += 2; // skip the header and delimiter rows
+      while (i < lines.length && TABLE_ROW_RE.test(lines[i])) {
+        rows.push(lines[i]);
+        i++;
+      }
+      out.push(renderTable(head, rows, resolveWiki));
+      continue;
+    }
+
     // list
     if (LIST_RE.test(line)) {
       const items = [];
@@ -107,6 +123,7 @@ export function renderMarkdown(src, opts = {}) {
     while (
       i < lines.length &&
       lines[i].trim() !== "" &&
+      !isTableStart(lines, i) &&
       !LIST_RE.test(lines[i]) &&
       !/^(#{1,6})\s+/.test(lines[i]) &&
       !/^\s*```/.test(lines[i]) &&
@@ -142,6 +159,22 @@ function renderList(items, start, indent, resolveWiki) {
 
   html += `</${type}>`;
   return { html, next: i };
+}
+
+function isTableStart(lines, i) {
+  return TABLE_ROW_RE.test(lines[i]) && TABLE_DELIMITER_RE.test(lines[i + 1] ?? "");
+}
+
+function renderTable(head, rows, resolveWiki) {
+  const cells = (row, tag) =>
+    row
+      .trim()
+      .replace(/^\||\|$/g, "")
+      .split("|")
+      .map((cell) => `<${tag}>${inline(cell.trim(), resolveWiki)}</${tag}>`)
+      .join("");
+  const body = rows.map((row) => `<tr>${cells(row, "td")}</tr>`).join("");
+  return `<table><thead><tr>${cells(head, "th")}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // Inline formatting. Code spans, links and images are pulled out into tokens
