@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f0c" />
+    <link rel="icon" type="image/x-icon" href="/icon.ico" />
+    <title>The Atomic That Cost 100 Nanoseconds — mxmgorin.dev</title>
+    <meta name="description" content="retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core." />
+    <meta name="author" content="Maxim Gorin" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://mxmgorin.dev/blog/retsurf-atomics/" />
+    <link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/retsurf-atomics/">
+    <link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/retsurf-atomics/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/retsurf-atomics/">
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="mxmgorin.dev" />
+    <meta property="og:title" content="The Atomic That Cost 100 Nanoseconds" />
+    <meta property="og:description" content="retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core." />
+    <meta property="og:url" content="https://mxmgorin.dev/blog/retsurf-atomics/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content="2026-11-29T00:00:00.000Z" />
+    <meta name="copyright" content="© 2026 Maxim Gorin · All rights reserved." />
+    <meta property="article:tag" content="Rust">
+    <meta property="article:tag" content="Performance">
+    <meta property="article:tag" content="ARM">
+    <meta property="article:tag" content="Servo">
+    <meta property="og:image" content="https://mxmgorin.dev/og/retsurf-atomics.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Atomic That Cost 100 Nanoseconds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mxmgorin.dev/og/retsurf-atomics.png" />
+    <meta name="twitter:title" content="The Atomic That Cost 100 Nanoseconds" />
+    <meta name="twitter:description" content="retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core." />
+    <link rel="alternate" type="application/rss+xml" title="mxmgorin.dev blog" href="/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="mxmgorin.dev blog" href="/feed.json" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/article.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Atomic That Cost 100 Nanoseconds",
+  "description": "retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mxmgorin.dev/blog/retsurf-atomics/"
+  },
+  "url": "https://mxmgorin.dev/blog/retsurf-atomics/",
+  "wordCount": 1223,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "copyrightYear": 2026,
+  "keywords": "Rust, Performance, ARM, Servo",
+  "image": "https://mxmgorin.dev/og/retsurf-atomics.png",
+  "articleSection": "retsurf"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "mxmgorin.dev",
+      "item": "https://mxmgorin.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mxmgorin.dev/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Atomic That Cost 100 Nanoseconds",
+      "item": "https://mxmgorin.dev/blog/retsurf-atomics/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <main class="article-page">
+      <nav class="article-nav">
+        <a href="/blog/">← back to blog</a> · <a href="/">mxmgorin.dev</a>
+      </nav>
+      <article class="article">
+        <h1>The Atomic That Cost 100 Nanoseconds</h1>
+        <p class="article-meta">2026-11-29  —  Rust · Performance · ARM · Servo  —  6 min read</p>
+        <p>retsurf used to ship three binaries for ARM handhelds: one for each of the Cortex-A35, A53 and A55. I defended that approach in <a href="/blog/retsurf-performance/" data-post="retsurf-performance">my post about 1 GB handhelds</a>. The A55 implements ARMv8.2, and code compiled for it can use instructions that older cores lack, most notably LSE atomics. So each core got its own build, and the launcher picked one based on <code>/proc/cpuinfo</code>.</p>
+<p>Today, there is one binary, built for the oldest core. On the A55, it runs a layout benchmark 6.7% faster than the build specifically tuned for that core. It gets there by <em>not</em> using the instructions that build was designed to use.</p>
+<p>I found this by accident, while benchmarking something else.</p>
+<h2>An unexpected benchmark result</h2>
+<p>I was on the Miyoo Flip, a Rockchip RK3566 with four in-order Cortex-A55 cores, benchmarking a Servo change to premultiplication: multiplying RGBA by alpha, a step every decoded image goes through. retsurf's three AArch64 binaries differed only in <code>-C target-cpu</code>, so I built the benchmark three ways: <code>generic</code>, <code>cortex-a53</code> and <code>cortex-a55</code>. I expected the A55 tuning to win on an A55.</p>
+<p>The premultiply timings were within noise of each other. But the benchmark also timed 5 million <code>Arc</code> clone-and-drop pairs. There, <code>generic</code> took 504 ms and <code>cortex-a55</code> took 983 ms.</p>
+<p>The build tuned for this exact core took almost twice as long just to count references.</p>
+<h2>Two ways to add one</h2>
+<p>ARMv8.0 has one way to implement <code>counter += 1</code> atomically: a retry loop using an exclusive load and store, ARM's version of load-linked/store-conditional (LL/SC).</p>
+<pre class="code"><code>retry:
+  ldxr  x0, [addr]      // load, and mark the address
+  add   x0, x0, #1
+  stxr  w1, x0, [addr]  // store only if nobody wrote since
+  cbnz  w1, retry</code></pre>
+<p>ARMv8.1 introduced LSE (Large System Extensions), where a single instruction, <code>ldadd</code>, does the whole operation. LSE was designed for many-core servers, where dozens of cores competing over one cache line can repeatedly retry their loops and starve each other. It's also what <code>cortex-a55</code> tells LLVM to emit inline for every atomic operation.</p>
+<p>I timed both sequences on the Flip in a separate probe, with and without acquire/release ordering, using inline assembly to prevent the compiler from changing the instructions. Each ran 20 million operations; I took the best of five runs:</p>
+<table><thead><tr><th>ns per op</th><th>relaxed</th><th>acquire/release</th></tr></thead><tbody><tr><td>LL/SC loop (<code>ldxr</code>/<code>stxr</code>)</td><td>13</td><td>14</td></tr><tr><td>LSE (<code>ldadd</code>)</td><td>~100</td><td>~102</td></tr></tbody></table>
+<p>One uncontended <code>ldadd</code> takes as long as seven LL/SC loops.</p>
+<p>A plausible explanation lies in where the operation executes. An A55 can perform an atomic either "near", by taking the cache line into its own L1 and adding there, or "far", by sending the add out of the core and waiting for the result. Which path it takes is configured below anything a program can observe.</p>
+<p>The generic build hadn't avoided LSE either. Rust's <code>aarch64-unknown-linux-gnu</code> target uses calls to small helpers for atomics, a mechanism known as outline atomics, so that one binary can use LSE where the CPU has it and still run on cores that lack it. Each helper checks a flag, <code>__aarch64_have_lse_atomics</code>, which is set at startup when the kernel reports that the CPU supports <code>atomics</code>. On the Flip, that flag is set, so the generic build pays for a function call, a flag check, and the same slow instruction.</p>
+<p>Clearing the flag sends those helpers down the LL/SC path instead. The probe times <code>Arc</code> clone-and-drop pairs with the flag as the runtime set it, then again after zeroing it:</p>
+<pre class="code"><code>#[inline(never)]
+fn arc_churn(a: &amp;Arc&lt;u64&gt;) {
+    for _ in 0..N / 2 {
+        drop(black_box(a.clone()));
+    }
+}
+
+let arc = Arc::new(0u64);
+println!("flag=1: {:.2} ns per clone+drop", 2.0 * time(|| arc_churn(black_box(&amp;arc))));
+unsafe { std::ptr::write_volatile(&amp;raw mut __aarch64_have_lse_atomics, 0) };
+println!("flag=0: {:.2} ns per clone+drop", 2.0 * time(|| arc_churn(black_box(&amp;arc))));</code></pre>
+<p>A pair goes from 120 ns to 43 ns. The <code>cortex-a55</code> build, with LSE emitted inline, takes 210 ns. I haven't isolated why the inline version is even slower than going through the helper.</p>
+<p>For a browser, this is more than a microbenchmark curiosity. Every <code>Arc::clone</code> performs an atomic increment, and every drop performs an atomic decrement. Servo's style system, fonts and layout fragments are all built around <code>Arc</code>.</p>
+<h2>Testing on real hardware</h2>
+<p>A probe can exaggerate anything. What matters is whether the difference survives in a real workload.</p>
+<p>I built two retsurf binaries from the same source and profile. <code>a55</code> has an LSE instruction inlined at every atomic site in its Rust code, 25,669 in total. <code>llsc</code>, the configuration retsurf now ships, targets ARMv8.0 with <code>-C target-feature=-outline-atomics</code>. This is an unstable target feature that stable rustc accepts with a warning. It makes the Rust code compiled in the build use inline LL/SC loops for atomics.</p>
+<p>The prebuilt <code>std</code> and SpiderMonkey's C++ code still use outline-atomic helpers, though, so <code>llsc</code> clears their flag before anything else runs (<code>src/main.rs</code>):</p>
+<pre class="code"><code>fn prefer_exclusive_atomics() {
+    unsafe extern "C" {
+        static mut __aarch64_have_lse_atomics: u8;
+    }
+    // SAFETY: single-threaded here, and both paths are valid atomics on the same memory.
+    unsafe { std::ptr::write_volatile(&amp;raw mut __aarch64_have_lse_atomics, 0) };
+}</code></pre>
+<p>For the real-world test, I used Blink's <code>layout/chapter-reflow</code> perf test. It reflows a long chapter of English prose and reports runs per second. I ran six pairs per device, reversing the order on every pair. The CPU governor was pinned to <code>performance</code>, and I logged it on every run.</p>
+<table><thead><tr><th>device</th><th>SoC, firmware, kernel</th><th>per-core build, runs/s</th><th><code>llsc</code>, runs/s</th><th>change</th></tr></thead><tbody><tr><td>Miyoo Flip</td><td>RK3566, spruce, 5.10</td><td>8.98 (<code>a55</code>)</td><td>9.59</td><td><strong>+6.7%</strong></td></tr><tr><td>Powkiddy RGB30</td><td>RK3566, ROCKNIX, 7.2.11</td><td>10.41 (<code>a55</code>)</td><td>10.95</td><td><strong>+5.2%</strong></td></tr><tr><td>TrimUI Smart Pro S</td><td>Allwinner A523, Knulli, 5.15</td><td>12.89 (<code>a55</code>)</td><td>13.68</td><td><strong>+6.1%</strong></td></tr><tr><td>Anbernic RG35XX SP</td><td>Allwinner H700, muOS, 4.9</td><td>7.98 (<code>a53</code>)</td><td>8.21</td><td><strong>+3.0%</strong></td></tr></tbody></table>
+<p><code>llsc</code> won all six pairs on every device, and the ranges never overlapped. On the three A55 boards, two SoC vendors and three different kernels show the same result. That points to the slow LSE behavior being a property of the Cortex-A55 itself, or of how the vendors configure it.</p>
+<p>The last row is the surprise. The H700's Cortex-A53 doesn't support LSE at all, so its <code>a53</code> build was already taking the LL/SC path through the helpers. <code>llsc</code> still wins there by eliminating the function call and flag check on every atomic operation.</p>
+<p>The H700 is also the closest evidence for the one core I couldn't test: the Cortex-A35, another in-order ARMv8.0 core without LSE.</p>
+<p>Every per-core build I could test lost on its own core.</p>
+<h2>The slowest build wins</h2>
+<p>LSE solves a server's problem: many cores competing over one cache line, where retry loops can starve. On a handheld's A55, the same instruction costs seven times as much as the loop it replaced, and every <code>Arc</code> in the browser paid for it.</p>
+<p>If you ship Rust on a Cortex-A55, your atomics may cost the same 100 nanoseconds. The <code>aarch64-unknown-linux-gnu</code> target uses outline atomics, and those helpers select LSE as soon as the kernel reports <code>atomics</code>. Timing <code>Arc</code> clone-and-drop with <code>__aarch64_have_lse_atomics</code> set and then cleared is a quick way to check. I haven't measured Android phones, whose little cores are often Cortex-A55s.</p>
+<p>The per-core builds rested on one idea: ARMv8 is a family, not a processor, so several binaries are safer than one universal build. The premise still holds: a binary built for ARMv8.2 crashes with SIGILL on an A35.</p>
+<p>But the conclusion was based on an assumption I hadn't measured. The plain ARMv8.0 build, which I considered the slowest variant, is now the only one retsurf ships. Once it ignores the atomics the CPU advertises, it's also the fastest on every board I tested.</p>
+        <nav class="article-series" aria-label="retsurf series">
+          <p class="article-series-title">retsurf series</p>
+          <ol>
+          <li><a href="/blog/retsurf-why/">Building a Rust web browser for retro handhelds</a></li>
+          <li><a href="/blog/retsurf-servo-sdl2/">Embedding Servo in SDL2 — one GPU, too many bugs</a></li>
+          <li><a href="/blog/retsurf-controls/">A browser you drive with a gamepad</a></li>
+          <li><a href="/blog/retsurf-performance/">Every Megabyte Counts: A Browser on a 1 GB Handheld</a></li>
+          <li aria-current="true"><strong>The Atomic That Cost 100 Nanoseconds</strong> <span class="series-here">— you are here</span></li>
+          </ol>
+        </nav>
+        <aside class="author-card" aria-label="About the author">
+          <img class="author-avatar" src="/img/avatar.png" width="80" height="80" alt="" />
+          <div>
+            <p class="author-name"><a href="/?v=about">Maxim Gorin</a></p>
+            <p class="author-bio">Software engineer building trading systems in Rust. Off hours: emulators, a web browser for retro handhelds and game ports.</p>
+            <p class="author-links"><a href="mailto:hi@mxmgorin.dev">Email</a> · <a href="https://github.com/mxmgorin" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/feed.xml">RSS</a></p>
+          </div>
+        </aside>
+        <p class="open-tui"><a href="/?v=blog&amp;post=retsurf-atomics">▶ open in the terminal UI</a></p>
+      </article>
+      <footer class="page-footer">© 2026 Maxim Gorin · All rights reserved.</footer>
+    </main>
+  </body>
+</html>

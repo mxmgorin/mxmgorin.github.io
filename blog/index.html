@@ -53,6 +53,12 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "The Atomic That Cost 100 Nanoseconds",
+      "url": "https://mxmgorin.dev/blog/retsurf-atomics/",
+      "datePublished": "2026-11-29"
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "A Language With No Syntax: A Brainfuck Compiler in C#",
       "url": "https://mxmgorin.dev/blog/csbf-toolchain/",
       "datePublished": "2026-07-06"
@@ -133,6 +139,11 @@
         <p class="article-meta">Posts on emulators, virtual machines, browsers and low-level systems — in Rust, Go and C#.</p>
       </div>
       <ul class="blog-index">
+        <li>
+          <span class="post-series">[retsurf] </span><a href="/blog/retsurf-atomics/"><strong>The Atomic That Cost 100 Nanoseconds</strong></a>
+          <span class="post-meta">2026-11-29  ·  Rust · Performance · ARM · Servo  ·  6 min read</span>
+          <p>retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core.</p>
+        </li>
         <li>
           <span class="post-series">[csbf] </span><a href="/blog/csbf-toolchain/"><strong>A Language With No Syntax: A Brainfuck Compiler in C#</strong></a>
           <span class="post-meta">2026-07-06  ·  C# · Compilers · Brainfuck · WASM  ·  9 min read</span>

@@ -6,17 +6,31 @@
   </url>
   <url>
     <loc>https://mxmgorin.dev/blog/</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/"/>
   </url>
   <url>
     <loc>https://mxmgorin.dev/blog/ru/</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/"/>
+  </url>
+  <url>
+    <loc>https://mxmgorin.dev/blog/retsurf-atomics/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/retsurf-atomics/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/retsurf-atomics/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/retsurf-atomics/"/>
+  </url>
+  <url>
+    <loc>https://mxmgorin.dev/blog/retsurf-atomics/ru/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/retsurf-atomics/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/retsurf-atomics/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/retsurf-atomics/"/>
   </url>
   <url>
     <loc>https://mxmgorin.dev/blog/csbf-toolchain/</loc>

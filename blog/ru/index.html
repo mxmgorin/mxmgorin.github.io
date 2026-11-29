@@ -53,6 +53,12 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "Атомик, который стоил 100 наносекунд",
+      "url": "https://mxmgorin.dev/blog/retsurf-atomics/ru/",
+      "datePublished": "2026-11-29"
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "Язык без синтаксиса: компилятор Brainfuck на C#",
       "url": "https://mxmgorin.dev/blog/csbf-toolchain/ru/",
       "datePublished": "2026-07-06"
@@ -133,6 +139,11 @@
         <p class="article-meta">Статьи об эмуляторах, виртуальных машинах, браузерах и низкоуровневых системах — на Rust, Go и C#.</p>
       </div>
       <ul class="blog-index">
+        <li>
+          <span class="post-series">[retsurf] </span><a href="/blog/retsurf-atomics/ru/"><strong>Атомик, который стоил 100 наносекунд</strong></a>
+          <span class="post-meta">2026-11-29  ·  Rust · Performance · ARM · Servo  ·  6 мин чтения</span>
+          <p>Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него.</p>
+        </li>
         <li>
           <span class="post-series">[csbf] </span><a href="/blog/csbf-toolchain/ru/"><strong>Язык без синтаксиса: компилятор Brainfuck на C#</strong></a>
           <span class="post-meta">2026-07-06  ·  C# · Compilers · Brainfuck · WASM  ·  8 мин чтения</span>

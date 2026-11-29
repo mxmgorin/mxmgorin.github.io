@@ -6,8 +6,19 @@
     <description>Projects and notes on emulation, compilers, and low-level systems.</description>
     <language>en</language>
     <copyright>© Maxim Gorin. All rights reserved.</copyright>
-    <lastBuildDate>Mon, 06 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://mxmgorin.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Atomic That Cost 100 Nanoseconds</title>
+      <link>https://mxmgorin.dev/blog/retsurf-atomics/</link>
+      <guid isPermaLink="true">https://mxmgorin.dev/blog/retsurf-atomics/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description>retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core.</description>
+      <category>Rust</category>
+      <category>Performance</category>
+      <category>ARM</category>
+      <category>Servo</category>
+    </item>
     <item>
       <title>A Language With No Syntax: A Brainfuck Compiler in C#</title>
       <link>https://mxmgorin.dev/blog/csbf-toolchain/</link>

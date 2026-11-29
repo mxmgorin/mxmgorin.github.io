@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f0c" />
+    <link rel="icon" type="image/x-icon" href="/icon.ico" />
+    <title>Атомик, который стоил 100 наносекунд — mxmgorin.dev</title>
+    <meta name="description" content="Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него." />
+    <meta name="author" content="Maxim Gorin" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://mxmgorin.dev/blog/retsurf-atomics/ru/" />
+    <link rel="alternate" hreflang="en" href="https://mxmgorin.dev/blog/retsurf-atomics/">
+    <link rel="alternate" hreflang="ru" href="https://mxmgorin.dev/blog/retsurf-atomics/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://mxmgorin.dev/blog/retsurf-atomics/">
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="mxmgorin.dev" />
+    <meta property="og:title" content="Атомик, который стоил 100 наносекунд" />
+    <meta property="og:description" content="Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него." />
+    <meta property="og:url" content="https://mxmgorin.dev/blog/retsurf-atomics/ru/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="article:published_time" content="2026-11-29T00:00:00.000Z" />
+    <meta name="copyright" content="© 2026 Maxim Gorin · Все права защищены." />
+    <meta property="article:tag" content="Rust">
+    <meta property="article:tag" content="Performance">
+    <meta property="article:tag" content="ARM">
+    <meta property="article:tag" content="Servo">
+    <meta property="og:image" content="https://mxmgorin.dev/og/retsurf-atomics.ru.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Атомик, который стоил 100 наносекунд" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://mxmgorin.dev/og/retsurf-atomics.ru.png" />
+    <meta name="twitter:title" content="Атомик, который стоил 100 наносекунд" />
+    <meta name="twitter:description" content="Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него." />
+    <link rel="alternate" type="application/rss+xml" title="mxmgorin.dev blog" href="/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="mxmgorin.dev blog" href="/feed.json" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/article.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Атомик, который стоил 100 наносекунд",
+  "description": "Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "inLanguage": "ru",
+  "author": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mxmgorin.dev/blog/retsurf-atomics/ru/"
+  },
+  "url": "https://mxmgorin.dev/blog/retsurf-atomics/ru/",
+  "wordCount": 1218,
+  "isAccessibleForFree": true,
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Maxim Gorin",
+    "url": "https://github.com/mxmgorin"
+  },
+  "copyrightYear": 2026,
+  "keywords": "Rust, Performance, ARM, Servo",
+  "image": "https://mxmgorin.dev/og/retsurf-atomics.ru.png",
+  "articleSection": "retsurf"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "mxmgorin.dev",
+      "item": "https://mxmgorin.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://mxmgorin.dev/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Атомик, который стоил 100 наносекунд",
+      "item": "https://mxmgorin.dev/blog/retsurf-atomics/ru/"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <main class="article-page">
+      <nav class="article-nav">
+        <a href="/blog/ru/">← назад к блогу</a> · <a href="/">mxmgorin.dev</a>
+      </nav>
+      <article class="article">
+        <h1>Атомик, который стоил 100 наносекунд</h1>
+        <p class="article-meta">2026-11-29  —  Rust · Performance · ARM · Servo  —  6 мин чтения</p>
+        <p>Раньше я собирал три бинарника retsurf для ARM-консолей: по одному под Cortex-A35, A53 и A55. Такой подход я защищал в <a href="/blog/retsurf-performance/" data-post="retsurf-performance">посте про консоли с 1 ГБ памяти</a>. A55 реализует ARMv8.2, а значит, код, собранный под него, может использовать инструкции, которых нет на старых ядрах. В первую очередь это LSE-атомики. Поэтому для каждого ядра была своя сборка, а лаунчер выбирал нужную по <code>/proc/cpuinfo</code>.</p>
+<p>Сегодня бинарник один, и собран он под самое старое ядро. На A55 он проходит бенчмарк вёрстки на 6.7% быстрее сборки, настроенной специально под это ядро. И добивается этого тем, что <em>не</em> использует инструкции, ради которых та сборка создавалась.</p>
+<p>Нашёл я это случайно, пока замерял совсем другое.</p>
+<h2>Неожиданный результат бенчмарка</h2>
+<p>Я замерял на Miyoo Flip (Rockchip RK3566, четыре in-order ядра Cortex-A55) производительность функций обработки пикселей для одной из правок в Servo. Речь об умножении RGBA на альфу (premultiply) — операции, через которую проходит каждое декодированное изображение.</p>
+<p>Три AArch64-сборки retsurf отличались только флагом <code>-C target-cpu</code>, поэтому я собрал бенчмарк с тремя настройками: <code>generic</code>, <code>cortex-a53</code> и <code>cortex-a55</code>. Я ожидал, что на A55 лучше всех покажет себя сборка, настроенная именно под него.</p>
+<p>На функциях обработки пикселей разница между сборками оказалась в пределах погрешности. Но бенчмарк заодно замерял пять миллионов пар вызовов <code>clone</code> и <code>drop</code> для <code>Arc</code>. И вот здесь результаты оказались совсем другими: <code>generic</code> потратил 504 мс, а <code>cortex-a55</code> — 983 мс.</p>
+<p>Сборке, настроенной специально под это ядро, понадобилось почти вдвое больше времени просто на подсчёт ссылок.</p>
+<h2>Два способа прибавить единицу</h2>
+<p>В ARMv8.0 атомарный <code>counter += 1</code> выполняется с помощью цикла повторов: сначала эксклюзивная загрузка, затем изменение значения и попытка эксклюзивной записи. Это ARM-вариант load-linked/store-conditional (LL/SC).</p>
+<pre class="code"><code>retry:
+  ldxr  x0, [addr]      // load, and mark the address
+  add   x0, x0, #1
+  stxr  w1, x0, [addr]  // store only if nobody wrote since
+  cbnz  w1, retry</code></pre>
+<p>В ARMv8.1 появились LSE (Large System Extensions), где всю операцию выполняет одна инструкция — <code>ldadd</code>.</p>
+<p>LSE проектировали в том числе для многоядерных серверов. Когда десятки ядер конкурируют за одну кэш-линию, циклы повторов LL/SC могут постоянно срываться, а отдельные ядра — голодать. LSE позволяет выполнять такие операции без этого механизма повторов.</p>
+<p>Именно эти инструкции LLVM начинает встраивать непосредственно в код для каждой атомарной операции, если указать <code>cortex-a55</code>.</p>
+<p>Я замерил обе последовательности на Flip отдельной небольшой программой, с упорядочиванием памяти acquire/release и без него. Инструкции написаны на inline-ассемблере, чтобы компилятор не мог заменить их на другие. Каждый замер — 20 миллионов операций, результат — лучший из пяти прогонов.</p>
+<table><thead><tr><th>нс на операцию</th><th>relaxed</th><th>acquire/release</th></tr></thead><tbody><tr><td>LL/SC (<code>ldxr</code>/<code>stxr</code>)</td><td>13</td><td>14</td></tr><tr><td>LSE (<code>ldadd</code>)</td><td>~100</td><td>~102</td></tr></tbody></table>
+<p>Один <code>ldadd</code> без конкуренции обходится примерно в семь раз дороже цикла LL/SC.</p>
+<p>Правдоподобное объяснение связано с тем, где именно выполняется операция. A55 может выполнить атомарную операцию «рядом» (near): забрать кэш-линию в собственный L1 и сложить там. Или «далеко» (far): отправить сложение за пределы ядра и ждать ответа. Какой путь выбирается, определяется на уровне ниже того, который доступен программе.</p>
+<p>При этом сборка <code>generic</code> тоже не обошла LSE. Таргет Rust <code>aarch64-unknown-linux-gnu</code> использует механизм outline atomics: вместо встраивания последовательности инструкций компилятор генерирует вызовы небольших функций-хелперов. Так один бинарник использует LSE там, где процессор его поддерживает, и при этом работает на ядрах без LSE. Каждый хелпер проверяет флаг <code>__aarch64_have_lse_atomics</code>, который устанавливается при старте, если Linux сообщает о поддержке процессором <code>atomics</code>.</p>
+<p>На Flip этот флаг установлен. Поэтому <code>generic</code> платит за вызов функции, проверку флага и ту же медленную инструкцию.</p>
+<p>Если сбросить флаг, те же хелперы переключаются на LL/SC. Та же программа замеряет пары <code>clone</code> и <code>drop</code> для <code>Arc</code> сначала с флагом, который выставил рантайм, а затем ещё раз, обнулив его:</p>
+<pre class="code"><code>#[inline(never)]
+fn arc_churn(a: &amp;Arc&lt;u64&gt;) {
+    for _ in 0..N / 2 {
+        drop(black_box(a.clone()));
+    }
+}
+
+let arc = Arc::new(0u64);
+println!("flag=1: {:.2} ns per clone+drop", 2.0 * time(|| arc_churn(black_box(&amp;arc))));
+unsafe { std::ptr::write_volatile(&amp;raw mut __aarch64_have_lse_atomics, 0) };
+println!("flag=0: {:.2} ns per clone+drop", 2.0 * time(|| arc_churn(black_box(&amp;arc))));</code></pre>
+<p>Пара ускоряется со 120 нс до 43 нс. Для сравнения: сборка <code>cortex-a55</code>, в которой LSE встроен непосредственно в код, тратит 210 нс.</p>
+<p>Почему встроенный вариант оказывается медленнее даже вызова через хелпер, я так и не выяснил.</p>
+<p>Для браузера это не просто цифры из микробенчмарка. Каждый <code>Arc::clone</code> — атомарный инкремент счётчика ссылок, каждый <code>drop</code> — атомарный декремент. А на <code>Arc</code> построены стилевая система Servo, шрифты и фрагменты вёрстки.</p>
+<h2>Проверка на реальном железе</h2>
+<p>Синтетический бенчмарк может преувеличить что угодно. Важно, сохраняется ли разница под реальной нагрузкой.</p>
+<p>Я собрал два бинарника retsurf из одних исходников с одинаковым профилем компиляции. В <code>a55</code> LSE-инструкция встроена в каждое место атомарной операции Rust-кода, всего их 25 669. <code>llsc</code> — конфигурация, которую retsurf выпускает сейчас, — собирается под ARMv8.0 с <code>-C target-feature=-outline-atomics</code>. Это нестабильная target feature, которую стабильный rustc принимает с предупреждением. С ней весь Rust-код, компилируемый в этой сборке, использует встроенные циклы LL/SC для атомарных операций.</p>
+<p>Однако заранее собранная <code>std</code> и C++-код SpiderMonkey по-прежнему вызывают хелперы outline atomics. Поэтому <code>llsc</code> сбрасывает их флаг ещё до запуска остальных компонентов (<code>src/main.rs</code>):</p>
+<pre class="code"><code>fn prefer_exclusive_atomics() {
+    unsafe extern "C" {
+        static mut __aarch64_have_lse_atomics: u8;
+    }
+    // SAFETY: single-threaded here, and both paths are valid atomics on the same memory.
+    unsafe { std::ptr::write_volatile(&amp;raw mut __aarch64_have_lse_atomics, 0) };
+}</code></pre>
+<p>Для проверки под реальной нагрузкой я взял perf-тест Blink <code>layout/chapter-reflow</code>. Он заново верстает длинную главу английской прозы и показывает, сколько прогонов удаётся выполнить за секунду.</p>
+<p>На каждом устройстве я провёл шесть пар запусков, меняя порядок сборок в каждой паре. Governor процессора был зафиксирован в <code>performance</code>, а его состояние записывалось в лог на каждом прогоне.</p>
+<table><thead><tr><th>устройство</th><th>SoC, прошивка, Linux</th><th>сборка под ядро, прогонов/с</th><th><code>llsc</code>, прогонов/с</th><th>разница</th></tr></thead><tbody><tr><td>Miyoo Flip</td><td>RK3566, spruce, 5.10</td><td>8.98 (<code>a55</code>)</td><td>9.59</td><td><strong>+6.7%</strong></td></tr><tr><td>Powkiddy RGB30</td><td>RK3566, ROCKNIX, 7.2.11</td><td>10.41 (<code>a55</code>)</td><td>10.95</td><td><strong>+5.2%</strong></td></tr><tr><td>TrimUI Smart Pro S</td><td>Allwinner A523, Knulli, 5.15</td><td>12.89 (<code>a55</code>)</td><td>13.68</td><td><strong>+6.1%</strong></td></tr><tr><td>Anbernic RG35XX SP</td><td>Allwinner H700, muOS, 4.9</td><td>7.98 (<code>a53</code>)</td><td>8.21</td><td><strong>+3.0%</strong></td></tr></tbody></table>
+<p><code>llsc</code> выиграл все шесть пар на каждом устройстве. Диапазоны результатов двух сборок ни разу не пересеклись.</p>
+<p>На трёх устройствах с A55, двумя производителями SoC и тремя версиями Linux получается практически одинаковый результат. Это указывает на то, что проблема связана с самим Cortex-A55 или с тем, как производители настраивают его атомарные операции.</p>
+<p>А вот последняя строка меня удивила. Cortex-A53 в H700 вообще не поддерживает LSE, поэтому сборка <code>a53</code> и без того использовала LL/SC через хелперы outline atomics. Но <code>llsc</code> выигрывает и здесь: на каждой атомарной операции он избавляется от вызова функции и проверки флага.</p>
+<p>Единственное ядро, которое мне не удалось проверить, — Cortex-A35. Ближе всего к нему в этом тесте A53 из H700: это тоже in-order ядро ARMv8.0 без LSE.</p>
+<p>Каждая сборка под конкретное ядро, которую я смог проверить, проиграла на своём же ядре.</p>
+<h2>Побеждает самая медленная сборка</h2>
+<p>LSE решает серверную задачу: множество ядер конкурируют за одну кэш-линию, и циклы повторов LL/SC могут постоянно срываться. На A55 в портативной консоли та же инструкция обходится в семь раз дороже цикла, который она заменила. И эту разницу оплачивал каждый <code>Arc</code> в браузере.</p>
+<p>Если твой Rust-код работает на Cortex-A55, его атомики тоже могут стоить по 100 наносекунд. Таргет <code>aarch64-unknown-linux-gnu</code> использует outline atomics, а хелперы выбирают LSE, как только Linux сообщает о поддержке <code>atomics</code>.</p>
+<p>Проверить это можно самостоятельно: замерить <code>clone</code> и <code>drop</code> для <code>Arc</code> сначала с установленным флагом <code>__aarch64_have_lse_atomics</code>, а затем со сброшенным. Android-телефоны, в которых малые ядра часто тоже Cortex-A55, я пока не проверял.</p>
+<p>Сборки под отдельные ядра держались на одной идее: ARMv8 — это семейство, а не процессор, поэтому несколько бинарников безопаснее одного универсального. Эта предпосылка по-прежнему верна: бинарник, собранный под ARMv8.2, падает на A35 с SIGILL.</p>
+<p>Но вывод из неё опирался на допущение, которое я тогда не проверил. Я считал простую сборку под ARMv8.0 самым медленным вариантом. Теперь именно её выпускает retsurf. И стоит отказаться от LSE, как она оказывается самой быстрой на всех устройствах, которые я проверил.</p>
+        <nav class="article-series" aria-label="Серия retsurf">
+          <p class="article-series-title">Серия retsurf</p>
+          <ol>
+          <li><a href="/blog/retsurf-why/ru/">Веб-браузер на Rust для ретро-консолей</a></li>
+          <li><a href="/blog/retsurf-servo-sdl2/ru/">Servo в SDL2 — один GPU и слишком много багов</a></li>
+          <li><a href="/blog/retsurf-controls/ru/">Браузер, которым управляешь с геймпада</a></li>
+          <li><a href="/blog/retsurf-performance/ru/">Каждый мегабайт на счету: браузер для консолeй с 1 ГБ ОЗУ</a></li>
+          <li aria-current="true"><strong>Атомик, который стоил 100 наносекунд</strong> <span class="series-here">— вы здесь</span></li>
+          </ol>
+        </nav>
+        <aside class="author-card" aria-label="Об авторе">
+          <img class="author-avatar" src="/img/avatar.png" width="80" height="80" alt="" />
+          <div>
+            <p class="author-name"><a href="/?v=about&amp;l=ru">Максим Горин</a></p>
+            <p class="author-bio">Разрабатываю торговые системы на Rust. В свободное время — эмуляторы, браузер для ретро-консолей и порты игр.</p>
+            <p class="author-links"><a href="mailto:hi@mxmgorin.dev">Email</a> · <a href="https://github.com/mxmgorin" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/feed.xml">RSS</a></p>
+          </div>
+        </aside>
+        <p class="open-tui"><a href="/?v=blog&amp;post=retsurf-atomics&amp;l=ru">▶ открыть в терминале</a></p>
+      </article>
+      <footer class="page-footer">© 2026 Maxim Gorin · Все права защищены.</footer>
+    </main>
+  </body>
+</html>
