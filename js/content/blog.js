@@ -3,6 +3,20 @@
 // post from inside Markdown ([[...]]). `source` is an optional external original.
 export const blogView = [
   {
+    slug: "retsurf-atomics",
+    series: "retsurf",
+    name: {
+      en: "The Atomic That Cost 100 Nanoseconds",
+      ru: "Атомик, который стоил 100 наносекунд",
+    },
+    date: "2026-11-29",
+    desc: {
+      en: "retsurf used to ship a separate binary for each ARM core, so the Cortex-A55 could use its LSE atomics. On a handheld's A55, one uncontended LSE add costs as much as seven LL/SC loops, and every Arc in the browser paid for it. Now one plain ARMv8.0 build ships, and it beats each per-core build on its own core.",
+      ru: "Раньше я собирал отдельный бинарник retsurf под каждое ядро ARM, чтобы Cortex-A55 мог использовать LSE-атомики. На A55 в портативной консоли одна LSE-операция без конкуренции обходится в семь раз дороже цикла LL/SC, и за это платил каждый Arc в браузере. Теперь выходит одна сборка под ARMv8.0, и на каждом ядре она обгоняет сборку, сделанную специально под него.",
+    },
+    tags: ["Rust", "Performance", "ARM", "Servo"],
+  },
+  {
     slug: "csbf-toolchain",
     series: "csbf",
     name: {
