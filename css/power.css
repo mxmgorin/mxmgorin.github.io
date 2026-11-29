@@ -93,7 +93,8 @@ html.power-off .power-hint {
 .post-screen {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    /* Above the screen content, under the tube overlays. */
+    z-index: auto;
     margin: 0;
     padding: 1.5rem 2rem;
     overflow: hidden;

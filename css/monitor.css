@@ -145,6 +145,8 @@
         border: none;
         border-radius: 0;
         transform: none;
+        /* Keeps z-indexed screen content under the tube overlays. */
+        isolation: isolate;
     }
 
     /* Tube overlays: scanlines and the dark rim first, glass glare on top. */
