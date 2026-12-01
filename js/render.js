@@ -87,10 +87,10 @@ function renderView() {
           // No auto-scroll: keeps the card's top in view on short screens.
           contentEl.appendChild(
             newCommandSuggestions(`\n${t("welcomeTry")}`, [
-              "about",
-              "now",
               "projects",
               "blog",
+              "now",
+              "about",
               "contact",
               "snake",
             ]),

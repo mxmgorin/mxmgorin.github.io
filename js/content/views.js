@@ -10,10 +10,10 @@ export const Views = {
 
 export const menu = [
   // Views.INTRO,
-  Views.ABOUT,
-  Views.NOW,
   Views.PROJECTS,
   Views.BLOG,
+  Views.NOW,
+  Views.ABOUT,
   Views.CONTACT,
 ];
 

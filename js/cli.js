@@ -51,7 +51,7 @@ const commands = {
         t("cliHelpIntro"),
         "\n\n",
         t("helpExplore"),
-        { cmd: "about" }, "  ", { cmd: "now" }, "  ", { cmd: "projects" }, "  ", { cmd: "blog" }, "  ", { cmd: "contact" },
+        { cmd: "projects" }, "  ", { cmd: "blog" }, "  ", { cmd: "now" }, "  ", { cmd: "about" }, "  ", { cmd: "contact" },
         "\n",
         t("helpFun"),
         { cmd: "neofetch" }, "  ", { cmd: "snake" }, "  ", { cmd: "tetris" }, "  ", { cmd: "matrix" },
@@ -285,7 +285,7 @@ const commands = {
       case "":
         renderElement(
           newCliBlock([
-            ...["about", "now", "projects", "blog", "contact", "cv"].flatMap((cmd) => [{ cmd }, "  "]),
+            ...["projects", "blog", "now", "about", "contact", "cv"].flatMap((cmd) => [{ cmd }, "  "]),
             { cmd: "ls handhelds", label: "handhelds/" },
           ]),
         );

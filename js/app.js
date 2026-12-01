@@ -18,10 +18,10 @@ export const DEFAULT_LANG = Languages.EN;
 const BASE_TITLE = "mxmgorin.dev | Web TUI";
 const routes = [
   // { view: Views.INTRO, key: "intro" },
-  { view: Views.ABOUT, key: "about" },
-  { view: Views.NOW, key: "now" },
   { view: Views.PROJECTS, key: "projects" },
   { view: Views.BLOG, key: "blog" },
+  { view: Views.NOW, key: "now" },
+  { view: Views.ABOUT, key: "about" },
   { view: Views.CONTACT, key: "contact" },
 ];
 
