@@ -1,7 +1,8 @@
 // Monitor sound effects, synthesised with Web Audio: no audio files.
-// Off by default; the `sound` CLI command and the on-screen menu switch them, and
-// the choice is saved to localStorage. Browsers start audio only after a user
-// gesture, so effects fired before the first key press or click are dropped.
+// Off by default; the `sound` CLI command, the on-screen menu and the case key
+// switch them, and the choice is saved to localStorage. Browsers start audio only
+// after a user gesture, so effects fired before the first key press or click are
+// dropped.
 
 const STORAGE_KEY = "sound";
 const MAINS_HZ = 50;
@@ -29,8 +30,17 @@ export function isSoundOn() {
   return enabled;
 }
 
+// Marks every sound toggle pressed or not to match the current state.
+export function syncSoundToggles() {
+  const pressed = String(enabled);
+  document.querySelectorAll("[data-sound-toggle]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", pressed);
+  });
+}
+
 export function setSound(on) {
   enabled = on;
+  syncSoundToggles();
   try {
     localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
   } catch (e) {

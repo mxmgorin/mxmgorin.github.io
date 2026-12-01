@@ -30,6 +30,7 @@ import { syncCrtToggles, toggleCrt } from "./crt.js";
 import { nextChannel } from "./monitor.js";
 import { syncMenuButtons, toggleMenu } from "./osd.js";
 import { togglePower } from "./power.js";
+import { syncSoundToggles, toggleSound } from "./sound.js";
 import { t } from "./i18n.js";
 
 const contentEl = document.getElementById("content");
@@ -39,6 +40,7 @@ export function render() {
   applyChrome();
   renderLangSelector();
   renderMenuButton();
+  renderSoundToggle();
   renderChannelKey();
   renderCrtToggle();
   renderPowerToggle();
@@ -621,6 +623,14 @@ function renderMenuButton() {
     btn.onclick = toggleMenu;
   });
   syncMenuButtons();
+}
+
+function renderSoundToggle() {
+  document.querySelectorAll("[data-sound-toggle]").forEach((btn) => {
+    btn.title = t("soundToggleTitle");
+    btn.onclick = toggleSound;
+  });
+  syncSoundToggles();
 }
 
 function renderChannelKey() {
