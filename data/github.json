@@ -5,14 +5,14 @@
     "mxmgorin/egui-sdl2": 6,
     "mxmgorin/ftlhelm": 4,
     "mxmgorin/luar": 0,
-    "mxmgorin/oxgbc": 15,
+    "mxmgorin/oxgbc": 16,
     "mxmgorin/retsend": 42,
-    "mxmgorin/retsurf": 84
+    "mxmgorin/retsurf": 85
   },
   "mergedPrs": {
     "PortsMaster/PortMaster-New": 55,
     "goweiwen/Allium": 9,
-    "servo/servo": 51,
+    "servo/servo": 52,
     "spruceUI/spruceOS": 8
   }
 }
