@@ -125,15 +125,13 @@ function renderView() {
 
 export function newGame(name, exitCallback) {
   const preEl = document.createElement("pre");
-  const ok = startGame(preEl, name, () => {
+  startGame(preEl, name, () => {
     if (exitCallback) exitCallback();
     renderElement(t("gameExited"));
     contentEl.scrollTop = contentEl.scrollHeight;
+  }).then((ok) => {
+    if (!ok) preEl.innerHTML = t("gameNotFound", name);
   });
-
-  if (!ok) {
-    preEl.innerHTML = t("gameNotFound", name);
-  }
 
   return preEl;
 }

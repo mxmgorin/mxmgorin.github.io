@@ -1,10 +1,5 @@
 import { homeView, menu, Views } from "./content/views.js";
-import { createInvadersApp } from "./games/invaders.js";
 import { render } from "./render.js";
-import { createSnakeApp } from "./games/snake.js";
-import { createTetrisApp } from "./games/tetris.js";
-import { createBreakoutApp } from "./games/breakout.js";
-import { createMatrixApp } from "./games/matrix.js";
 import { t } from "./i18n.js";
 import { playSound } from "./sound.js";
 
@@ -178,35 +173,26 @@ function setTitle(route) {
   document.title = `${BASE_TITLE}: ${t(`menu.${route}`).toUpperCase()}`;
 }
 
-export function startGame(screen, name, exitCallback) {
+// Deferred: off the startup path.
+const games = new Map([
+  ["snake", () => import("./games/snake.js").then((m) => m.createSnakeApp)],
+  ["tetris", () => import("./games/tetris.js").then((m) => m.createTetrisApp)],
+  ["invaders", () => import("./games/invaders.js").then((m) => m.createInvadersApp)],
+  ["breakout", () => import("./games/breakout.js").then((m) => m.createBreakoutApp)],
+  ["matrix", () => import("./games/matrix.js").then((m) => m.createMatrixApp)],
+]);
+
+// Loads and starts a game on `screen`; resolves false if no game has that name.
+export async function startGame(screen, name, exitCallback) {
+  const load = games.get(name ?? "invaders");
+  if (!load) return false;
+
   const history = screen.textContent;
+  const createApp = await load();
+  // The visitor may have left the view while the game loaded.
+  if (!screen.isConnected) return true;
 
-  switch (name ?? "invaders") {
-    case "snake": {
-      gameApp = createSnakeApp(screen, { history });
-      break;
-    }
-    case "tetris": {
-      gameApp = createTetrisApp(screen, { history });
-      break;
-    }
-    case "invaders": {
-      gameApp = createInvadersApp(screen, { history });
-      break;
-    }
-    case "breakout": {
-      gameApp = createBreakoutApp(screen, { history });
-      break;
-    }
-    case "matrix": {
-      gameApp = createMatrixApp(screen, { history });
-      break;
-    }
-    default: {
-      return false;
-    }
-  }
-
+  gameApp = createApp(screen, { history });
   state.mode = "game";
   gameApp.start(() => {
     state.mode = "tui";
