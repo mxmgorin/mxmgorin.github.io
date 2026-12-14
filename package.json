@@ -6,6 +6,10 @@
   "description": "Web TUI personal site + blog",
   "scripts": {
     "seo": "node tools/build-seo.mjs",
-    "github": "node tools/build-github.mjs"
+    "github": "node tools/build-github.mjs",
+    "build": "node tools/build-site.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

@@ -12,7 +12,7 @@
 // (js/markdown.js), so static and client output stay in sync. Per-post Open
 // Graph cards are SVGs (tools/og-card.mjs) rasterized to PNG via rsvg-convert.
 // Run via `make seo` / `npm run seo`; CI re-runs it on every push
-// (.github/workflows/seo.yml).
+// (.github/workflows/deploy.yml).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";

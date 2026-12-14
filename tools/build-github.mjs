@@ -5,7 +5,7 @@
 // file, so visitors never hit the GitHub API and its per-IP rate limits. A
 // request that fails keeps the previous value. GITHUB_TOKEN, when set,
 // authenticates the requests. Run via `make github` / `npm run github`; CI
-// re-runs it on project changes and daily (.github/workflows/seo.yml).
+// re-runs it on project changes and daily (.github/workflows/deploy.yml).
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
